@@ -4,19 +4,22 @@ import { SearchFilterIdentifiable, SearchListKey, SearchListValue} from './searc
 import { ContentListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/content-types';
 import SearchDetail, { SearchTypeInfo, DisplayItemType, SearchType, ListItemTypesEnum, SEARCH_MIN_CHARS, LabelListItem } from '../../TypesAndInterfaces/config-sync/input-config-sync/search-config';
 import { BackButton, Page_Title, Raised_Button, Tab_Selector } from '../../widgets';
-import ContentCard from '../../5-Content/ContentCard';
+import ContentCard from '../Cards/ContentCard';
 import theme, { COLORS, FONT_SIZES } from '../../theme';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import debounce from '../../utilities/debounceHook';
 import { PrayerRequestCommentListItem, PrayerRequestListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/prayer-request-types';
-import { PrayerRequestComment, PrayerRequestTouchable } from '../../3-Prayer-Request/prayer-request-widgets';
-import { AnnouncementTouchable, CircleAnnouncementTouchable, CircleContact, CircleTouchable } from '../../2-Circles/circle-widgets';
-import { CircleAnnouncementListItem, CircleListItem, AnnouncementListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/circle-types';
-import { PendingPrayerPartnerListItem, PrayerPartnerListItem } from '../../4-Partners/partnership-widgets';
+import { CircleAnnouncementListItem, CircleListItem, AnnouncementListItem, CircleEventListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/circle-types';
+import { PendingPrayerPartnerListItem, PrayerPartnerListItem } from '../Cards/PartnerCard';
 import { PartnerListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/profile-types';
-import { ProfileContact } from '../../1-Profile/profile-widgets';
+import { ProfileContact } from '../Cards/ProfileCard';
 import { RecipientFormCircleListItem, RecipientFormProfileListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/recipient-types';
 import EMPTY_LIST from "../../../assets/empty-list.png";
+import { EventTouchable } from '../Cards/CircleEventCard';
+import { AnnouncementTouchable, CircleAnnouncementTouchable } from '../Cards/AnnouncmentCard';
+import { CircleTouchable, CircleContact } from '../Cards/CircleCard';
+import { PrayerRequestTouchable } from '../Cards/PrayerRequestCard';
+import { PrayerRequestComment } from '../Cards/PrayerRequestCommentCard';
 
 /*********************************************************************************
  *                DYNAMIC SEARCH & DISPLAY LIST                                  *
@@ -321,13 +324,13 @@ const SearchList = ({...props}:{key:any, name:string, defaultDisplayKey?:string,
                                     prayerRequestProp={item.displayItem as PrayerRequestListItem} onPress={item.onPress} />
 
                             : item.displayType === ListItemTypesEnum.PRAYER_REQUEST_COMMENT ? 
-                                <PrayerRequestComment {...item} key={`comment-${props.key}-${index}`}
-                                    commentProp={item.displayItem as PrayerRequestCommentListItem} callback={item.onPress}
+                                <PrayerRequestComment {...item} key={`comment-${props.key}-${index}`} callback={item.onPress}
+                                    commentProp={item.displayItem as PrayerRequestCommentListItem} 
                                 />
 
                             : item.displayType === ListItemTypesEnum.PARTNER ? 
-                                <PrayerPartnerListItem {...item} key={`partner-${props.key}-${index}`}
-                                    partner={item.displayItem as PartnerListItem} onButtonPress={item.onPrimaryButtonCallback}
+                                <PrayerPartnerListItem {...item} key={`partner-${props.key}-${index}`} onPress={item.onPress}
+                                    partner={item.displayItem as PartnerListItem} buttonText={item.primaryButtonText} onButtonPress={item.onPrimaryButtonCallback}
                                 />
 
                             : item.displayType === ListItemTypesEnum.PENDING_PARTNER ? 
@@ -346,10 +349,17 @@ const SearchList = ({...props}:{key:any, name:string, defaultDisplayKey?:string,
                                 <CircleAnnouncementTouchable {...item} key={`circle-announcement-${props.key}-${index}`}
                                     announcement={item.displayItem as CircleAnnouncementListItem} onPress={item.onPress} showCircleImage={true}
                                 />
+
+                            : item.displayType === ListItemTypesEnum.CIRCLE_EVENT ? 
+                                <EventTouchable {...item} key={`circle-event-${props.key}-${index}`}
+                                    circleEvent={item.displayItem as CircleEventListItem} onPress={item.onPress}
+                                />
+                                
                             : item.displayType === ListItemTypesEnum.PROFILE_CONTACT ? 
                                 <ProfileContact {...item} key={`profile-contact-${props.key}-${index}`}
                                     profileRecipientData={item.displayItem as RecipientFormProfileListItem} onButtonPress={item.onPrimaryButtonCallback}
                                 />
+
                             : item.displayType === ListItemTypesEnum.CIRCLE_CONTACT ? 
                                 <CircleContact { ...item} key={`circle-contact-${props.key}-${index}`}
                                     circleRecipientData={item.displayItem as RecipientFormCircleListItem} onButtonPress={item.onPrimaryButtonCallback}

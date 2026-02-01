@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, StyleProp, ViewStyle, Linking, Dimensions, Modal, SafeAreaView } from 'react-native';
 import InAppBrowser from 'react-native-inappbrowser-reborn';
 import YoutubePlayer from 'react-native-youtube-iframe';
-import theme, { COLORS, RADIUS } from '../theme';
-import { ContentListItem } from '../TypesAndInterfaces/config-sync/api-type-sync/content-types';
-import { BackButton, IconCounter } from '../widgets';
+import theme, { COLORS, RADIUS } from '../../theme';
+import { ContentListItem } from '../../TypesAndInterfaces/config-sync/api-type-sync/content-types';
+import { BackButton, IconCounter } from '../../widgets';
 import { ContentThumbnail } from './content-widgets';
-import { ContentSourceEnum } from '../TypesAndInterfaces/config-sync/input-config-sync/content-field-config';
-import { makeDisplayText } from '../TypesAndInterfaces/config-sync/input-config-sync/inputField';
+import { ContentSourceEnum } from '../../TypesAndInterfaces/config-sync/input-config-sync/content-field-config';
+import { makeDisplayText } from '../../TypesAndInterfaces/config-sync/input-config-sync/inputField';
 
 
 interface ContentCardProps {

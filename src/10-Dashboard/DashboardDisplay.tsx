@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, SafeAreaView } from 'react-native';
 import theme, { COLORS, FONT_SIZES } from '../theme';
 import { ContentListItem } from '../TypesAndInterfaces/config-sync/api-type-sync/content-types';
-import SearchList from '../Widgets/SearchList/SearchList';
-import { SearchListKey, SearchListValue } from '../Widgets/SearchList/searchList-types';
+import SearchList from './SearchList/SearchList';
+import { SearchListKey, SearchListValue } from './SearchList/searchList-types';
 import { PartnerListItem, ProfileListItem } from '../TypesAndInterfaces/config-sync/api-type-sync/profile-types';
 import { AnnouncementListItem, CircleAnnouncementListItem, CircleListItem } from '../TypesAndInterfaces/config-sync/api-type-sync/circle-types';
 import { PrayerRequestCommentListItem, PrayerRequestListItem } from '../TypesAndInterfaces/config-sync/api-type-sync/prayer-request-types';
@@ -22,6 +22,7 @@ const DashboardDisplay = ():JSX.Element => {
     const circleAnnouncementList:CircleAnnouncementListItem[] = dashboardData.circleAnnouncementList;
     const partnerPendingUserList:PartnerListItem[] = dashboardData.newPartnerList;
     const partnerList:PartnerListItem[] = dashboardData.partnerList;
+    const circleList:CircleListItem[] = dashboardData.circleList;
     const circleInviteList:CircleListItem[] = dashboardData.circleInviteList;
     const circleEventList:CircleListItem[] = dashboardData.circleEventList;
     const newPrayerRequestList:PrayerRequestListItem[] = dashboardData.newPrayerRequestList;
@@ -52,108 +53,81 @@ const DashboardDisplay = ():JSX.Element => {
 
                 showMultiListFilter={false}
 
-                displayMap = { new Map([
+                displayMap = {new Map([
                     [
-                        new SearchListKey({ displayTitle: "Notifications" }),
+                        new SearchListKey({ displayTitle: 'Notifications' }),
                         [...announcementList].map((announcement) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.ANNOUNCEMENT,
-                                displayItem: announcement
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.ANNOUNCEMENT, displayItem: announcement, onPress: (id, announcementItem) => console.log(`Notification ${id} clicked`) })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Contacts" }),
+                        new SearchListKey({ displayTitle: 'Contacts' }),
                         [...contactList].map((profile) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.PROFILE_CONTACT,
-                                displayItem: profile
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.PROFILE_CONTACT, displayItem: profile })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "New Partner Requests" }),
+                        new SearchListKey({ displayTitle: 'Memberships' }),
+                        [...circleList].map((circle) =>
+                            new SearchListValue({ displayType: ListItemTypesEnum.CIRCLE_CONTACT, displayItem: circle, onPress: (id, circleItem) => console.log(`Circle Invite ${id} accepted`) })
+                        )
+                    ],
+                    [
+                        new SearchListKey({ displayTitle: 'New Partner Requests' }),
                         [...partnerPendingUserList].map((partner) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.PARTNER,
-                                displayItem: partner,
-                                primaryButtonText: "View Contract",
-                                onPrimaryButtonCallback: (identifier: number, item) => console.log('Contract Display')
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.PARTNER, displayItem: partner, onPress: (id, partnerItem) => console.log(`Contract ${id} viewed`) })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Partners" }),
+                        new SearchListKey({ displayTitle: 'Partners' }),
                         [...partnerList].map((partner) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.PARTNER,
-                                displayItem: partner,
-                                primaryButtonText: "Leave Partnership",
-                                onPrimaryButtonCallback: (identifier: number, item) => console.log('Contract Display')
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.PARTNER, displayItem: partner, onPress: (id, partnerItem) => console.log(`Partnership ${id} left`) })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Circle Invites" }),
+                        new SearchListKey({ displayTitle: 'Circle Invites' }),
                         [...circleInviteList].map((circle) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.CIRCLE,
-                                displayItem: circle,
-                                onPress: (identifier, circleItem) =>
-                                    console.log("Circle Invite Accepted")
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.CIRCLE, displayItem: circle, onPress: (id, circleItem) => console.log(`Circle Invite ${id} accepted`) })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Circle Announcements" }),
+                        new SearchListKey({ displayTitle: 'Circle' }),
+                        [...circleList].map((circle) =>
+                            new SearchListValue({ displayType: ListItemTypesEnum.CIRCLE, displayItem: circle, onPress: (id, circleItem) => console.log(`Circle Invite ${id} accepted`) })
+                        )
+                    ],
+                    [
+                        new SearchListKey({ displayTitle: 'Circle Announcements' }),
                         [...circleAnnouncementList].map((announcement) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.CIRCLE_ANNOUNCEMENT,
-                                displayItem: announcement
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.CIRCLE_ANNOUNCEMENT, displayItem: announcement })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Circle Events" }),
+                        new SearchListKey({ displayTitle: 'Circle Events' }),
                         [...circleEventList].map((eventItem) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.CIRCLE_EVENT,
-                                displayItem: eventItem
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.CIRCLE_EVENT, displayItem: eventItem })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "New Prayer Requests" }),
+                        new SearchListKey({ displayTitle: 'New Prayer Requests' }),
                         [...newPrayerRequestList].map((prayerRequest) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.PRAYER_REQUEST,
-                                displayItem: prayerRequest,
-                                onPress: (identifier, item) =>
-                                    console.log("Navigate to Prayer Request Display Page")
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.PRAYER_REQUEST, displayItem: prayerRequest, onPress: (id, item) => console.log(`Prayer Request ${id} opened`) })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Highlighted Comments" }),
+                        new SearchListKey({ displayTitle: 'Highlighted Comments' }),
                         [...highlightedCommentList].map((comment) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.PRAYER_REQUEST_COMMENT,
-                                displayItem: comment,
-                                onPress: (identifier, item) =>
-                                    console.log("Navigate to Prayer Request Display Page")
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.PRAYER_REQUEST_COMMENT, displayItem: comment, onPress: (id, item) => console.log(`Comment ${id} opened`) })
                         )
                     ],
                     [
-                        new SearchListKey({ displayTitle: "Recommended" }),
+                        new SearchListKey({ displayTitle: 'Recommended' }),
                         [...recommendedContentList].map((content) =>
-                            new SearchListValue({
-                                displayType: ListItemTypesEnum.CONTENT_ARCHIVE,
-                                displayItem: content
-                            })
+                            new SearchListValue({ displayType: ListItemTypesEnum.CONTENT_ARCHIVE, displayItem: content })
                         )
                     ]
                 ])}
+                
                 footerItems={[
                     <Flat_Button
                         text='View More'

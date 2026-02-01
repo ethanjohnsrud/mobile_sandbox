@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ImageStyle, ImageSourcePropType, StyleSheet, Image, Text, View, TouchableOpacity, Modal} from "react-native";
-import theme, { FONT_SIZES, COLORS } from "../theme";
-import { RecipientFormProfileListItem, RecipientStatusEnum } from "../TypesAndInterfaces/config-sync/api-type-sync/recipient-types";
-import { DisplayItemType } from "../TypesAndInterfaces/config-sync/input-config-sync/search-config";
-import { CheckBox } from "../widgets";
+import theme, { FONT_SIZES, COLORS } from "../../theme";
+import { RecipientFormProfileListItem, RecipientStatusEnum } from "../../TypesAndInterfaces/config-sync/api-type-sync/recipient-types";
+import { DisplayItemType } from "../../TypesAndInterfaces/config-sync/input-config-sync/search-config";
+import { CheckBox } from "../../widgets";
 
 
 export const RequestorProfileImage = (props:{style?:ImageStyle, imageUri?:string, userID?:number}):JSX.Element => {
-    const DEFAULT_PROFILE_ICON = require("../../assets/profile-icon-blue.png");
+    const DEFAULT_PROFILE_ICON = require("../../../assets/profile-icon-blue.png");
 
     const [requestorImage, setRequestorImage] = useState<ImageSourcePropType>(DEFAULT_PROFILE_ICON);
 
@@ -124,3 +124,4 @@ export const ProfileContact = (props:{profileRecipientData:RecipientFormProfileL
     )
 }
 
+export default ProfileContact;

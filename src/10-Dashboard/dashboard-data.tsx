@@ -14,6 +14,7 @@ export interface DashboardData {
     contactList:ProfileListItem[],
     newPartnerList:PartnerListItem[],
     partnerList:PartnerListItem[],
+    circleList:CircleListItem[],
     circleInviteList:CircleListItem[],
     circleAnnouncementList:CircleAnnouncementListItem[],
     circleEventList:CircleEventListItem[],
@@ -88,21 +89,38 @@ const dashboardData:DashboardData = {
         }
     ],
 
+    circleList: [
+        {
+            circleID: 3,
+            name: "Thrive Troupe",
+            description: "A growth-oriented group centered on encouragement, accountability, and shared prayer. Participants focus on personal progress while supporting others on similar journeys. The circle promotes steady development in faith and life.",
+            image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-circle-1.jpg",
+            status: CircleStatusEnum.MEMBER
+        },
+        {
+            circleID: 4,
+            name: "Prayer Partners",
+            description: "A committed circle that meets around consistent prayer and spiritual support. Members stand with each other during challenges and milestones. The environment is steady, focused, and grounded in shared faith.",
+            image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-circle-3.jpg",
+            status: CircleStatusEnum.MEMBER
+        }
+    ],
+
     circleInviteList: [
         {
             circleID: 1,
             name: "Faith Leaders",
-            description: "A group for local faith leaders to support and encourage one another.",
+            description: "A network for local faith leaders to share wisdom, challenges, and support. Members collaborate to strengthen their communities through guidance and prayer. The circle builds unity among leaders serving similar missions.",
             image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-circle-1.jpg",
             status: CircleStatusEnum.INVITE
         },
         {
             circleID: 2,
-            name: "Thrive Troupe",
-            description: "A community group focused on growth, encouragement, and shared prayer.",
+            name: "Community Builders",
+            description: "A circle devoted to people actively serving and uplifting their neighborhoods. Members exchange ideas, resources, and encouragement to make a positive impact. The focus is consistent action paired with mutual support.",
             image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-circle-3.jpg",
-            status: CircleStatusEnum.MEMBER
-        }
+            status: CircleStatusEnum.INVITE
+        },
     ],
 
     circleAnnouncementList: [

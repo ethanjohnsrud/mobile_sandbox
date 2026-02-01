@@ -1,11 +1,11 @@
-import theme, { FONT_SIZES, COLORS } from "../theme";
+import theme, { FONT_SIZES, COLORS } from "../../theme";
 import React, { useState } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, Modal } from 'react-native';
-import { PartnerListItem } from "../TypesAndInterfaces/config-sync/api-type-sync/profile-types"
-import { RequestorProfileImage } from "../1-Profile/profile-widgets";
+import { PartnerListItem } from "../../TypesAndInterfaces/config-sync/api-type-sync/profile-types"
+import { RequestorProfileImage } from "./ProfileCard";
 
 
-export const PrayerPartnerListItem = (props:{partner:PartnerListItem, onButtonPress?:(id:number, partner:PartnerListItem) => void}):JSX.Element => {
+export const PrayerPartnerListItem = (props:{partner:PartnerListItem, buttonText?:string, onButtonPress?:(id:number, partner:PartnerListItem) => void, onPress?:(id:number, item:PartnerListItem) => void}):JSX.Element => {
 
     
     const styles = StyleSheet.create({
@@ -51,15 +51,17 @@ export const PrayerPartnerListItem = (props:{partner:PartnerListItem, onButtonPr
                 <View style={styles.middleData}>
                     <Text allowFontScaling={false} style={styles.nameText}>{props.partner.displayName}</Text>
                 </View>
-                <View style={styles.ShareButtonTopLevelView}>
-                    <TouchableOpacity 
-                        onPress={() => props.onButtonPress && props.onButtonPress(props.partner.userID, props.partner)}
-                    >  
-                        <View style={styles.shareButtonView}>
-                            <Text allowFontScaling={false} style={styles.textStyle}>Leave Partnership</Text>
-                        </View>
-                    </TouchableOpacity>
-                </View>
+                {props.buttonText &&
+                    <View style={styles.ShareButtonTopLevelView}>
+                        <TouchableOpacity 
+                            onPress={() => props.onButtonPress && props.onButtonPress(props.partner.userID, props.partner)}
+                        >  
+                            <View style={styles.shareButtonView}>
+                                <Text allowFontScaling={false} style={styles.textStyle}>{props.buttonText}</Text>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                }
             </View>
            
 
