@@ -166,7 +166,7 @@ export const PrayerRequestTouchable = (props:{prayerRequestProp:PrayerRequestLis
 }
 
 
-export const PrayerRequestComment = (props:{commentProp:PrayerRequestCommentListItem, callback:((commentID:number) => void), visible?:boolean}):JSX.Element => {
+export const PrayerRequestComment = (props:{commentProp:PrayerRequestCommentListItem, callback?:((id:number, item:PrayerRequestCommentListItem) => void), visible?:boolean}):JSX.Element => {
     const userID = 1;
     const [isLiked, setIsLiked] = useState(props.commentProp.isLikedByRecipient);
 

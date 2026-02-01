@@ -1,6 +1,6 @@
 import { AnnouncementListItem, CircleListItem, CircleAnnouncementListItem, CircleEventListItem } from "../TypesAndInterfaces/config-sync/api-type-sync/circle-types";
 import { ContentListItem } from "../TypesAndInterfaces/config-sync/api-type-sync/content-types";
-import { PrayerRequestListItem } from "../TypesAndInterfaces/config-sync/api-type-sync/prayer-request-types";
+import { PrayerRequestCommentListItem, PrayerRequestListItem } from "../TypesAndInterfaces/config-sync/api-type-sync/prayer-request-types";
 import { ProfileListItem, PartnerListItem } from "../TypesAndInterfaces/config-sync/api-type-sync/profile-types";
 import { getDateDaysFuture, CircleStatusEnum } from "../TypesAndInterfaces/config-sync/input-config-sync/circle-field-config";
 import { ContentTypeEnum, ContentSourceEnum } from "../TypesAndInterfaces/config-sync/input-config-sync/content-field-config";
@@ -10,18 +10,20 @@ import { PartnerStatusEnum } from "../TypesAndInterfaces/config-sync/input-confi
 
 
 export interface DashboardData {
-    announcementList: AnnouncementListItem[];
-    contactList: ProfileListItem[];
-    partnerList: PartnerListItem[];
-    circleInviteList: CircleListItem[];
-    circleAnnouncementList: CircleAnnouncementListItem[];
-    circleEventList: CircleEventListItem[];
-    newPrayerRequestList: PrayerRequestListItem[];
-    recommendedContentList: ContentListItem[];
+    announcementList:AnnouncementListItem[],
+    contactList:ProfileListItem[],
+    newPartnerList:PartnerListItem[],
+    partnerList:PartnerListItem[],
+    circleInviteList:CircleListItem[],
+    circleAnnouncementList:CircleAnnouncementListItem[],
+    circleEventList:CircleEventListItem[],
+    newPrayerRequestList:PrayerRequestListItem[],
+    prayerRequestCommentList:PrayerRequestCommentListItem[],
+    recommendedContentList:ContentListItem[]
 }
 
 
-const dashboardData: DashboardData = {
+const dashboardData:DashboardData = {
     announcementList: [
         {
             announcementID: 1,
@@ -52,13 +54,30 @@ const dashboardData: DashboardData = {
         }
     ],
 
+    newPartnerList: [
+        {
+            userID: 5,
+            firstName: "Noah",
+            displayName: "Noah Thompson",
+            image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-male-4.jpg",
+            status: PartnerStatusEnum.PENDING_CONTRACT_PARTNER,
+        },
+        {
+            userID: 4,
+            firstName: "Emma",
+            displayName: "Emma Jackson",
+            image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-female-3.jpg",
+            status: PartnerStatusEnum.PENDING_CONTRACT_PARTNER
+        }
+    ],
+
     partnerList: [
         {
             userID: 4,
             firstName: "Amanda",
             displayName: "Amanda Jackson",
             image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-female-1.jpg",
-            status: PartnerStatusEnum.PENDING_CONTRACT_PARTNER
+            status: PartnerStatusEnum.PARTNER
         },
         {
             userID: 5,
@@ -66,7 +85,6 @@ const dashboardData: DashboardData = {
             displayName: "Brian Lewis",
             image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-male-2.jpg",
             status: PartnerStatusEnum.PARTNER,
-            partnershipDT: getDateDaysFuture(-60).toISOString()
         }
     ],
 
@@ -157,6 +175,51 @@ const dashboardData: DashboardData = {
             prayerCount: 0,
             createdDT: getDateDaysFuture(-10).toISOString(),
             modifiedDT: getDateDaysFuture(-10).toISOString()
+        }
+    ],
+
+    prayerRequestCommentList: [
+        {
+            commentID: 501,
+            prayerRequestID: 301,
+            commenterProfile: {
+                userID: 2,
+                firstName: "Sarah",
+                displayName: "Sarah Thompson",
+                image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-female-4.jpg"
+            },
+            message: "Praying for a smooth recovery and comfort for your grandmother and your whole family.",
+            likeCount: 7,
+            isLikedByRecipient: true,
+            createdDT: getDateDaysFuture(-5).toISOString()
+        },
+        {
+            commentID: 502,
+            prayerRequestID: 301,
+            commenterProfile: {
+                userID: 3,
+                firstName: "David",
+                displayName: "David Miller",
+                image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-male-3.jpg"
+            },
+            message: "I will be praying this week. Please keep us updated after her follow up appointment.",
+            likeCount: 3,
+            isLikedByRecipient: false,
+            createdDT: getDateDaysFuture(-3).toISOString()
+        },
+        {
+            commentID: 503,
+            prayerRequestID: 302,
+            commenterProfile: {
+                userID: 5,
+                firstName: "Brian",
+                displayName: "Brian Lewis",
+                image: "https://encouragingprayer-userdata-prod.s3.us-east-2.amazonaws.com/demo-user-male-2.jpg"
+            },
+            message: "Praying that God gives you clarity and peace as you make decisions about your career path.",
+            likeCount: 1,
+            isLikedByRecipient: false,
+            createdDT: getDateDaysFuture(-2).toISOString()
         }
     ],
 

@@ -26,6 +26,7 @@ export type DisplayItemType = LabelListItem | ProfileListItem | CircleListItem |
 /* Used for Mapping UI Components */
 export enum ListItemTypesEnum {
     LABEL = 'LABEL',
+    ANNOUNCEMENT = 'ANNOUNCEMENT',
     USER = 'USER',
     PARTNER = 'PARTNER',
     PENDING_PARTNER = 'PENDING_PARTNER',
